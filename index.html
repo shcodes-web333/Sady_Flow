@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | Student Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">StudyFlow</h2>
+
+           
+<nav>
+
+    <a href="#dashboard-page" class="active">🏠 Dashboard</a>
+
+    <a href="#my-tasks">📝 My Tasks</a>
+
+    <a href="#smart-schedule-page">📅 Smart Schedule</a>
+
+    <a href="#priority-queue-page">🎯 Priority Queue</a>
+
+    <a href="#deadline-alerts-page">🔔 Deadline Alerts</a>
+
+    <a href="#study-progress-page">📈 Study Progress</a>
+
+    <a href="#weekly-analytics-page">📊 Study Analytics</a>
+
+    <a href="#study-goals-page">Study Goals</a>
+
+    <a href="#data-structures-lab">🧠 Data Structures Lab</a>
+
+    <a href="#sorting-lab-page">⚡ Sorting Algorithms</a>
+
+   <a href="#complexity-section-page">📚 Complexity Analysis</a>
+
+</nav>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main id="dashboard" class="main-content">
+            <div id="dashboard-page">
+
+            <header>
+                <h1>Dashboard</h1>
+                <p>Welcome back! Ready to organize your study day?</p>
+            </header>
+
+            <!-- Welcome Card -->
+            <section class="welcome-card">
+                <h2>Welcome to StudyFlow!</h2>
+                <p>
+                    Your smart assistant for managing university tasks
+                    and organizing your study schedule.
+                </p>
+            </section>
+
+            <!-- Statistics -->
+            <section class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Tasks</h3>
+                    <p id="total-tasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Completed Tasks</h3>
+                    <p id="completed-tasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Tasks</h3>
+                    <p id="pending-tasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Upcoming Deadlines</h3>
+                    <p id="upcoming-tasks">0</p>
+                </div>
+
+            </section>
+            </div>
+            <div id="smart-schedule-page">
+            <section id="smart-schedule" class="smart-schedule">
+
+                <div class="section-header">
+                    <h2>Smart Schedule</h2>
+                    <span class="schedule-subtitle">Your study overview</span>
+                 </div>
+
+
+    <div class="schedule-grid">
+
+        <!-- Today's Tasks -->
+        <div class="schedule-card today-card">
+            <h3>📚 Today's Tasks</h3>
+            <div id="today-list"></div>
+        </div>
+
+        <!-- Overdue Tasks -->
+        <div class="schedule-card overdue-card">
+            <h3>⚠️ Overdue Tasks</h3>
+            <div id="overdue-list"></div>
+        </div>
+
+        <!-- Upcoming Tasks -->
+        <div class="schedule-card upcoming-card">
+            <h3>📅 Upcoming Tasks</h3>
+            <div id="upcoming-list"></div>
+        </div>
+
+    </div>
+</section>
+</div>
+            
+<!-- Priority Queue -->
+            <div id="priority-queue-page">
+<section id="priority-queue" class="priority-queue">
+
+    <div class="section-header">
+        <h2>Priority Queue</h2>
+        <span class="queue-subtitle">What should you study first?</span>
+    </div>
+
+    <div class="queue-card">
+        <div id="priority-queue-list"></div>
+    </div>
+
+</section>
+</div>                
+            
+<!-- Deadline Alerts -->
+        <div id="deadline-alerts-page">    
+<section class="deadline-alerts" id="deadline-alerts">
+
+    <div class="section-header">
+        <h2>Deadline Alerts</h2>
+        <span class="queue-subtitle">
+            Stay on top of your deadlines
+        </span>
+    </div>
+
+    <div class="alerts-card">
+        <div id="deadline-alert-list">
+            <p class="empty-message">
+                No alerts right now.
+            </p>
+        </div>
+    </div>
+
+</section>
+ </div>    
+           
+            <div id="study-progress-page">
+<section id="study-progress" class="study-progress">
+
+    <div class="section-header">
+        <h2>Study Progress</h2>
+        <span class="queue-subtitle">
+            Track your learning progress
+        </span>
+    </div>
+
+
+    <div class="progress-card">
+
+        <div class="progress-top">
+            <div>
+                <h3>Overall Progress</h3>
+                <p>Keep going! Every task counts.</p>
+            </div>
+
+            <div class="progress-percentage" id="progress-percentage">
+                0%
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="progress-stats">
+
+            <div class="progress-stat">
+                <span class="stat-dot completed-dot"></span>
+                <span>Completed</span>
+                <strong id="progress-completed">0</strong>
+            </div>
+
+            <div class="progress-stat">
+                <span class="stat-dot pending-dot"></span>
+                <span>Remaining</span>
+                <strong id="progress-pending">0</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</div>            
+            
+<!-- Weekly Study Analytics -->
+<div id="weekly-analytics-page">            
+<section id="weekly-analytics" class="weekly-analytics">
+
+    <div class="section-header">
+        <h2>Weekly Study Analytics</h2>
+        <span class="queue-subtitle">
+            Your study activity over the last 7 days
+        </span>
+    </div>
+
+    <div class="analytics-cards">
+
+        <div class="analytics-card">
+            <span class="analytics-label">Completed This Week</span>
+            <h3 id="weekly-completed">0</h3>
+        </div>
+
+        <div class="analytics-card">
+            <span class="analytics-label">Pending Tasks</span>
+            <h3 id="weekly-pending">0</h3>
+        </div>
+
+        <div class="analytics-card">
+            <span class="analytics-label">Most Productive Day</span>
+            <h3 id="most-productive-day">-</h3>
+        </div>
+
+    </div>
+
+    <div class="weekly-chart-card">
+
+        <h3>Daily Completed Tasks</h3>
+
+        <div id="weekly-chart" class="weekly-chart"></div>
+
+    </div>
+
+</section>
+ </div>           
+<!-- ---------- STUDY GOALS ---------- -->
+<div id="study-goals-page">
+<section id="study-goals" class="study-goals">
+
+    <div class="section-header">
+        <h2>🎯 Study Goals</h2>
+        <p>Set your goals and track your progress</p>
+    </div>
+
+    <div class="goals-container">
+
+        <!-- Daily Goal -->
+        <div class="goal-card">
+
+            <h3>Daily Goal</h3>
+            <p>Complete 3 tasks every day</p>
+
+            <div class="goal-progress">
+                <div class="goal-progress-bar" id="daily-goal-bar"></div>
+            </div>
+
+            <div class="goal-details">
+                <span id="daily-goal-count">0 / 3 Tasks</span>
+                <span id="daily-goal-percent">0%</span>
+            </div>
+
+        </div>
+
+        <!-- Weekly Goal -->
+        <div class="goal-card">
+
+            <h3>Weekly Goal</h3>
+            <p>Complete 15 tasks every week</p>
+
+            <div class="goal-progress">
+                <div class="goal-progress-bar" id="weekly-goal-bar"></div>
+            </div>
+
+            <div class="goal-details">
+                <span id="weekly-goal-count">0 / 15 Tasks</span>
+                <span id="weekly-goal-percent">0%</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+ </div>           
+
+            
+            
+
+            
+
+
+        
+
+
+            <!-- Recent Tasks -->
+            <div id="my-tasks">
+            <section class="recent-tasks">
+
+                <div class="section-header">
+                    <h2>Recent Tasks</h2>
+                    <a href="#task-form">Add New</a>
+                </div>
+
+                <!-- JavaScript will render tasks here -->
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                    <button class="filter-btn" data-filter="high">High Priority</button>
+                </div>
+
+                <div id="task-list"></div>
+
+            </section>
+            
+<!-- Task Search and Sort -->
+
+<div class="task-tools">
+
+    <div class="search-box">
+        <span>🔎</span>
+        <input
+            type="text"
+            id="task-search"
+            placeholder="Search your tasks..."
+        >
+    </div>
+
+    <div class="sort-box">
+        <label for="task-sort">Sort by:</label>
+
+       <select id="task-sort">
+        <option value="recommended">Recommended Order</option>
+        <option value="date-asc">Closest Deadline</option>
+        <option value="date-desc">Farthest Deadline</option>
+        <option value="priority">Priority</option>
+        <option value="name">Task Name</option>
+        </select>
+    </div>
+
+</div>
+
+
+            <!-- Add New Task -->
+            <section class="add-task">
+                <h2>Add New Task</h2>
+
+                <form id="task-form">
+
+                    <div class="form-group">
+                        <label for="task-title">Task Name</label>
+                        <input
+                            type="text"
+                            id="task-title"
+                            placeholder="Enter task name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-date">Due Date</label>
+                        <input
+                            type="date"
+                            id="task-date"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority" required>
+                            <option value="high">High</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" id="add-task-btn">
+                        Add Task
+                    </button>
+
+                </form>
+
+            </section>
+                </div>
+
+        
+            
+<!-- DATA STRUCTURES LAB -->
+<div id="data-structures-lab">
+
+    <section class="data-structures-lab">
+
+        <div class="section-header">
+            <h2>🧠 Data Structures Lab</h2>
+            <p>Explore the fundamental data structures</p>
+        </div>
+
+        <div class="data-structures-grid">
+
+            
+            <div class="data-structure-card">
+
+                <h3>Stack Visualizer</h3>
+                <p>Last In, First Out (LIFO)</p>
+
+                <input
+                    type="text"
+                    id="stack-input"
+                    placeholder="Enter a value"
+                >
+
+                <div class="stack-buttons">
+                    <button type="button" id="stack-push">Push</button>
+                    <button type="button" id="stack-pop">Pop</button>
+                    <button type="button" id="stack-peek">Peek</button>
+                </div>
+
+                <div id="stack-visualization">
+                    <p>Stack is empty</p>
+                </div>
+
+                <p id="stack-message">
+                    Add a value to start!
+                </p>
+
+            </div>
+
+
+           
+            <div class="data-structure-card">
+
+                <h3>Queue Visualizer</h3>
+                <p>First In, First Out (FIFO)</p>
+
+                <input
+                    type="text"
+                    id="queue-input"
+                    placeholder="Enter a value"
+                >
+
+                <div class="stack-buttons">
+                    <button type="button" id="queue-enqueue">Enqueue</button>
+                    <button type="button" id="queue-dequeue">Dequeue</button>
+                    <button type="button" id="queue-front">Front</button>
+                </div>
+
+                <div id="queue-visualization">
+                    <p>Queue is empty</p>
+                </div>
+
+                <p id="queue-message">
+                    Add a value to start!
+                </p>
+
+            </div>
+
+
+            <div class="data-structure-card">
+
+                <h3>Linked List Visualizer</h3>
+                <p>Nodes connected using links</p>
+
+            <input
+                type="text"
+                id="linked-list-input"
+                placeholder="Enter a value"
+            >
+
+            <div class="stack-buttons">
+                <button type="button" id="list-add">Add</button>
+                <button type="button" id="list-remove">Remove</button>
+                <button type="button" id="list-search">Search</button>
+            </div>
+
+            <div id="linked-list-visualization">
+                <p>Linked List is empty</p>
+            </div>
+
+            <p id="linked-list-message">
+                Add a value to start!
+            </p>
+
+            </div>
+
+            <div class="data-structure-card">
+
+                <h3>Tree Visualizer</h3>
+                <p>A hierarchical structure of connected nodes</p>
+
+                <input
+                    type="text"
+                    id="tree-input"
+                    placeholder="Enter a value"
+                >
+                 
+                <div class="stack-buttons">
+                    <button type="button" id="tree-add">Add Root</button>
+                    <button type="button" id="tree-search">Search</button>
+                    <button type="button" id="tree-clear">Clear</button>
+                </div>
+   
+
+                <div id="tree-visualization">
+                    <p>Tree is empty</p>
+                </div>
+
+                <p id="tree-message">
+                    Add a root node to start!
+                </p>
+
+                </div>
+
+            <div class="data-structure-card">
+
+                <h3>Graph Visualizer</h3>
+                <p>A structure made of vertices and edges</p>
+
+                <input
+                    type="text"
+                    id="graph-node-input"
+                    placeholder="Enter node name"
+                 >
+
+                <div class="stack-buttons">
+                    <button type="button" id="graph-add-node">Add Node</button>
+                    <button type="button" id="graph-search-node">Search</button>
+                    <button type="button" id="graph-clear">Clear</button>
+                </div>
+
+                <input
+                    type="text"
+                    id="graph-edge-input"
+                    placeholder="Connect nodes: A,B"
+                >
+
+                <div class="stack-buttons">
+                    <button type="button" id="graph-add-edge">Add Edge</button>
+                </div>
+
+                <div id="graph-visualization">
+                    <p>Graph is empty</p>
+                </div>
+
+                <p id="graph-message">
+                    Add a node to start!
+                </p>
+
+            </div>
+
+           <div class="data-structure-card">
+
+                <h3>Heap Visualizer</h3>
+                <p>Min Heap - Smallest value stays on top</p>
+
+                <input
+                    type="number"
+                    id="heap-input"
+                    placeholder="Enter a number"
+                >
+
+                <div class="stack-buttons">
+                    <button type="button" id="heap-add">Insert</button>
+                    <button type="button" id="heap-remove">Remove Min</button>
+                    <button type="button" id="heap-clear">Clear</button>
+                </div>
+
+                <div id="heap-visualization">
+                    <p>Heap is empty</p>
+                </div>
+
+                <p id="heap-message">
+                    Insert a number to start!
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- ---------- SORTING ALGORITHMS LAB ---------- -->
+<div id="sorting-lab-page">
+<section id="sorting-lab" class="sorting-lab">
+
+    <div class="section-header">
+        <h2>⚡ Sorting Algorithms Lab</h2>
+        <p>Visualize sorting algorithms step by step</p>
+    </div>
+
+    <div class="sorting-card">
+
+        <div class="sorting-header">
+            <h3>Algorithm Visualizer</h3>
+
+            <select id="sorting-algorithm">
+                <option value="quick">Quick Sort</option>
+                <option value="heap">Heap Sort</option>
+            </select>
+        </div>
+
+        <div class="sorting-input-area">
+
+            <label for="sorting-input">
+                Enter numbers separated by commas
+            </label>
+
+            <input
+                type="text"
+                id="sorting-input"
+                placeholder="Example: 8, 3, 6, 2, 9, 4, 1"
+            >
+
+            <button type="button" id="generate-array">
+                Generate Random Numbers
+            </button>
+
+        </div>
+
+        <div class="sorting-visualization">
+
+            <h4>Array Visualization</h4>
+
+            <div class="sorting-bars" id="sorting-bars">
+                <p class="sorting-empty">
+                    Enter numbers to start visualizing!
+                </p>
+            </div>
+
+        </div>
+
+        <div class="sorting-controls">
+
+            <button type="button" id="sorting-start">
+                Start
+            </button>
+
+            <button type="button" id="sorting-pause">
+                Pause
+            </button>
+
+            <button type="button" id="sorting-next">
+                Next Step
+            </button>
+
+            <button type="button" id="sorting-reset">
+                Reset
+            </button>
+
+        </div>
+
+        <div class="sorting-statistics">
+
+            <div class="sorting-stat">
+                <span>Comparisons</span>
+                <strong id="sorting-comparisons">0</strong>
+            </div>
+
+            <div class="sorting-stat">
+                <span>Swaps</span>
+                <strong id="sorting-swaps">0</strong>
+            </div>
+
+            <div class="sorting-stat">
+                <span>Steps</span>
+                <strong id="sorting-steps">0</strong>
+            </div>
+
+        </div>
+
+        <div class="sorting-explanation">
+
+            <h4>What's Happening?</h4>
+
+            <p id="sorting-description">
+                Choose an algorithm and start sorting!
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+</div>
+    
+    
+<!-- ---------- ALGORITHM COMPLEXITY ANALYSIS ---------- -->
+<div id="complexity-section-page">
+<section id="complexity-section" class="complexity-section">
+
+    <div class="section-header">
+        <h2>📊 Algorithm Complexity Analysis</h2>
+        <p>Understand the performance of sorting algorithms</p>
+    </div>
+
+    <div class="complexity-card">
+
+        <div class="complexity-selector">
+            <label for="complexity-algorithm">
+                Choose Algorithm
+            </label>
+
+            <select id="complexity-algorithm">
+                <option value="quick">Quick Sort</option>
+                <option value="heap">Heap Sort</option>
+            </select>
+        </div>
+
+        <div class="complexity-table-container">
+
+            <table class="complexity-table">
+
+                <thead>
+                    <tr>
+                        <th>Case</th>
+                        <th>Time Complexity</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Best Case</td>
+                        <td id="complexity-best">O(n log n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Average Case</td>
+                        <td id="complexity-average">O(n log n)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Worst Case</td>
+                        <td id="complexity-worst">O(n²)</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="complexity-details">
+
+            <h3 id="complexity-title">Quick Sort</h3>
+
+            <p id="complexity-description">
+                Quick Sort selects a pivot and divides the array
+                into smaller partitions.
+            </p>
+
+            <div class="complexity-info">
+
+                <div>
+                    <span>Space Complexity</span>
+                    <strong id="complexity-space">O(log n) average</strong>
+                </div>
+
+                <div>
+                    <span>Sorting Method</span>
+                    <strong id="complexity-method">Divide and Conquer</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    </section>
+</div>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+<script src="scheduler-wasm.js"></script>
+<script src="dsa.js"></script>
+</body>
+</html>
